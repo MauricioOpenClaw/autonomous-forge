@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  claw-engine:
+    build: .
+    environment:
+      - GITHUB_API_TOKEN
+      - GEMINI_API_TOKEN
+      - GROQ_API_TOKEN
+    volumes:
+      - ./src:/app/src
+      - ./tests:/app/tests
+      - ./docs:/app/docs
+    depends_on:
+      - gemini
+      - groq
+    command: node src/claw-engine/claw-engine.ts
+
+  gemini:
+    image: langchain/gemini:1.5-pro
+    environment:
+      - MODEL_NAME=gemini-1.5-pro
+      - MODEL_SIZE=2M
+    volumes:
+      - ./gemini-data:/app/data
+
+  groq:
+    image: langchain/groq:llama-3-70b
+    environment:
+      - MODEL_NAME=groq-llama-3-70b
+      - MODEL_SIZE=70b
+    volumes:
+      - ./groq-data:/app/data
+
+  scaffolding:
+    build: .
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./src/scaffolding:/app/src/scaffolding
+    command: node src/scaffolding/scaffolding.ts
+
+  core-coding:
+    build: .
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./src/core-coding:/app/src/core-coding
+    command: node src/core-coding/core-coding.ts
+
+  ui:
+    build: .
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./src/ui:/app/src/ui
+    command: node src/ui/ui.ts
+
+  tests:
+    build: .
+    environment:
+      - NODE_ENV=test
+    volumes:
+      - ./tests:/app/tests
+    command: node tests/test.ts
+
+volumes:
+  gemini-data:
+  groq-data:
+  claw-engine-data:
+  scaffolding-data:
+  core-coding-data:
+  ui-data:
+  tests-data:

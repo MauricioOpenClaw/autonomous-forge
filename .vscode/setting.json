@@ -1,0 +1,63 @@
+{ 
+    "editor.fontFamily": "monospace",
+    "editor.fontLigatures": true,
+    "editor.fontSize": 14,
+    "editor.autoIndent": true,
+    "editor.mouseWheelZoom": true,
+    "editor.minimap.enabled": false,
+    "editor.wordWrap": "on",
+    "editor.foldSettings": [
+        {
+            "fileTypes": [".ts", ".js"],
+            "foldMode": "markBeginEnd",
+            "markerBegin": "{",
+            "markerEnd": "}",
+            "prependFoldIcon": true,
+            "foldMultiplemarker": true
+        }
+    ],
+    "typescript.tsdk": "/usr/local/lib/node_modules/typescript/lib",
+    "typescript.nodePath": "/usr/local/bin/node",
+    "git.autofetch": true,
+    "editor.rulers": [80],
+    "editor.formatOnPaste": true,
+    "editor.formatOnType": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "editor.maxFileSize": 1000000,
+    "[dockerfile]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[markdown]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[bash]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[make]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "editor.insertSpaceAfterCommaDelimiter": true,
+    "editor.insertSpaceAfterCastParentheses": true,
+    "editor.insertSpaceAfterFunctionKeywordForStatement": true,
+    "editor.insertSpaceAfterLooseningKeyword": true,
+    "editor.insertSpaceAfterTypeCast": true,
+    "editor.insertSpaceBeforeAssignmentOperator": true,
+    "editor.insertSpaceBeforeTypeAnnotation": true,
+    "editor.insertSpaceAfterFunctionName": true,
+    "editor.insertSpaceAfterOpeningAndBeforeClosingSquareBracket": true,
+    "editor.insertSpaceAfterOpeningBracket": true,
+    "editor.insertSpaceAfterOpeningBracketInArrayLiteral": true,
+    "editor.insertSpaceBeforeAndAfterBinOp": true,
+    "editor.insertSpaceBeforeGenericNotation": true,
+    "editor.insertSpaceAfterTypeAnnotation": true,
+    "editor.insertSpaceAfterComma": true,
+    "editor.insertSpaceAfterOpenParenthesis": true,
+    "files.encoding": "utf8",
+    "explorer.confirmDelete": false
+}

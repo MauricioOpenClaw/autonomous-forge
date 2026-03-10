@@ -1,0 +1,67 @@
+version: '3.8'
+services:
+  claw-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - GEMINI_API_KEY
+      - GROQ_API_KEY
+      - GITHUB_TOKEN
+      - TELEGRAM_TOKEN
+      - TELEGRAM_CHAT_ID
+    volumes:
+      - ./src:/app/src
+      - ./package.json:/app/package.json
+    working_dir: /app
+    command: npm run start
+
+  sandbox:
+    image: node:latest
+    volumes:
+      - ./src:/app/src
+      - ./package.json:/app/package.json
+    working_dir: /app
+    command: tail -f /dev/null
+    depends_on:
+      - claw-engine
+
+  git-cli:
+    image: git:latest
+    volumes:
+      - ./src:/app/src
+      - ./package.json:/app/package.json
+    working_dir: /app
+    command: tail -f /dev/null
+    depends_on:
+      - claw-engine
+
+  vercel-cli:
+    image: vercel/cli:latest
+    volumes:
+      - ./src:/app/src
+      - ./package.json:/app/package.json
+    working_dir: /app
+    command: tail -f /dev/null
+    depends_on:
+      - claw-engine
+
+  fly-cli:
+    image: fly/flyctl:latest
+    volumes:
+      - ./src:/app/src
+      - ./package.json:/app/package.json
+    working_dir: /app
+    command: tail -f /dev/null
+    depends_on:
+      - claw-engine
+
+networks:
+  default:
+    driver: bridge
+
+volumes:
+  src:
+    driver: local
+  package.json:
+    driver: local
